@@ -1,0 +1,12 @@
+services:
+  divine-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:-docker.arvancloud.ir/node:20-alpine}
+        NGINX_IMAGE: ${NGINX_IMAGE:-docker.arvancloud.ir/nginx:1.27-alpine}
+        VITE_API_URL: https://api.d-style.ir
+    ports:
+      - "5174:80"
+    restart: unless-stopped

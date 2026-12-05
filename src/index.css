@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'IRANSans';
+  src: url('./assets/fonts/IRANSansDN_FaNum_Light.ttf') format('truetype');
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IRANSans';
+  src: url('./assets/fonts/IRANSansDN_Fa_Num.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IRANSans';
+  src: url('./assets/fonts/IRANSansDN_FaNum-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@theme {
+  --color-bg: #ece6df;
+  --color-surface: #faf7f4;
+  --color-ink: #2a2522;
+  --color-muted: #8a7f78;
+  --color-line: #ddd3ca;
+  --color-accent: #6b5b54;
+  --color-accent-soft: #e3d9d0;
+  --color-gold: #b8964a;
+  --color-danger: #b3362f;
+  --font-sans: 'IRANSans', system-ui, sans-serif;
+}
+
+html {
+  font-size: 15px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+}
+
+/* جلوگیری از zoom خودکار iOS روی input */
+input, textarea, select { font-size: 16px; font-family: inherit; }
+
+/* کادر شطرنجی برای نمایش عکس‌های بدون پس‌زمینه */
+.cutout-bg {
+  background-color: var(--color-surface);
+  background-image:
+    radial-gradient(circle at 50% 40%, #fff 0%, transparent 70%);
+}
+
+.safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+.safe-top { padding-top: env(safe-area-inset-top); }
+.dir-ltr { direction: ltr; unicode-bidi: embed; }
+
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+.shimmer {
+  background: linear-gradient(110deg, #ece6df 30%, #f6f1ec 50%, #ece6df 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.sheet-enter { animation: sheet-up 0.22s ease-out; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
